@@ -1,6 +1,6 @@
 /* mo2-base-style: Fusion */
 /*
- * Adrestia Cozy Macchiato 1.0.0
+ * Adrestia Cozy Macchiato 1.1.0
  * A Mod Organizer 2 theme with a Catppuccin Macchiato color scheme.
  * Target: MO2 2.5.3 beta 12 / Qt 6 / Fusion.
  *
@@ -120,12 +120,12 @@ QTreeView::branch:!has-children:!has-siblings:adjoins-item {
 
 QTreeView::branch:closed:has-children,
 QTreeView::branch:has-children:!has-siblings:closed {
-    image: url("./Adrestia Cozy Macchiato/icons/right.svg");
+    image: url("./Adrestia Cozy/Macchiato/icons/right.svg");
 }
 
 QTreeView::branch:open:has-children,
 QTreeView::branch:has-children:!has-siblings:open {
-    image: url("./Adrestia Cozy Macchiato/icons/down.svg");
+    image: url("./Adrestia Cozy/Macchiato/icons/down.svg");
 }
 
 /* ---------- Headers ---------- */
@@ -151,7 +151,7 @@ QHeaderView::section:hover {
 }
 
 QHeaderView::down-arrow {
-    image: url("./Adrestia Cozy Macchiato/icons/down.svg");
+    image: url("./Adrestia Cozy/Macchiato/icons/down.svg");
     width: 10px;
     height: 10px;
     subcontrol-position: center right;
@@ -159,7 +159,7 @@ QHeaderView::down-arrow {
 }
 
 QHeaderView::up-arrow {
-    image: url("./Adrestia Cozy Macchiato/icons/up.svg");
+    image: url("./Adrestia Cozy/Macchiato/icons/up.svg");
     width: 10px;
     height: 10px;
     subcontrol-position: center right;
@@ -279,7 +279,7 @@ QComboBox::drop-down {
 }
 
 QComboBox::down-arrow {
-    image: url("./Adrestia Cozy Macchiato/icons/down.svg");
+    image: url("./Adrestia Cozy/Macchiato/icons/down.svg");
     width: 10px;
     height: 10px;
 }
@@ -313,13 +313,13 @@ QAbstractSpinBox::down-button:hover {
 }
 
 QAbstractSpinBox::up-arrow {
-    image: url("./Adrestia Cozy Macchiato/icons/up.svg");
+    image: url("./Adrestia Cozy/Macchiato/icons/up.svg");
     width: 9px;
     height: 9px;
 }
 
 QAbstractSpinBox::down-arrow {
-    image: url("./Adrestia Cozy Macchiato/icons/down.svg");
+    image: url("./Adrestia Cozy/Macchiato/icons/down.svg");
     width: 9px;
     height: 9px;
 }
@@ -369,7 +369,7 @@ QCommandLinkButton:disabled {
 
 QPushButton::menu-indicator,
 QToolButton::menu-indicator {
-    image: url("./Adrestia Cozy Macchiato/icons/down.svg");
+    image: url("./Adrestia Cozy/Macchiato/icons/down.svg");
     width: 9px;
     height: 9px;
     subcontrol-origin: padding;
@@ -413,99 +413,99 @@ QToolButton:disabled {
  */
 
 QToolButton#actionChange_Game {
-    qproperty-icon: url("./Adrestia Cozy Macchiato/toolbar/instances.svg");
+    qproperty-icon: url("./Adrestia Cozy/Macchiato/toolbar/instances.svg");
 }
 
 QToolButton#actionInstallMod {
-    qproperty-icon: url("./Adrestia Cozy Macchiato/toolbar/install.svg");
+    qproperty-icon: url("./Adrestia Cozy/Macchiato/toolbar/install.svg");
 }
 
 QToolButton#actionNexus,
 QToolButton#actionModPage {
-    qproperty-icon: url("./Adrestia Cozy Macchiato/toolbar/web.svg");
+    qproperty-icon: url("./Adrestia Cozy/Macchiato/toolbar/web.svg");
 }
 
 QToolButton#actionAdd_Profile {
-    qproperty-icon: url("./Adrestia Cozy Macchiato/toolbar/profiles.svg");
+    qproperty-icon: url("./Adrestia Cozy/Macchiato/toolbar/profiles.svg");
 }
 
 QToolButton#action_Refresh {
-    qproperty-icon: url("./Adrestia Cozy Macchiato/toolbar/refresh.svg");
+    qproperty-icon: url("./Adrestia Cozy/Macchiato/toolbar/refresh.svg");
 }
 
 QToolButton#actionModify_Executables {
-    qproperty-icon: url("./Adrestia Cozy Macchiato/toolbar/executables.svg");
+    qproperty-icon: url("./Adrestia Cozy/Macchiato/toolbar/executables.svg");
 }
 
 QToolButton#actionTool {
-    qproperty-icon: url("./Adrestia Cozy Macchiato/toolbar/plugins.svg");
+    qproperty-icon: url("./Adrestia Cozy/Macchiato/toolbar/plugins.svg");
 }
 
 QToolButton#actionSettings {
-    qproperty-icon: url("./Adrestia Cozy Macchiato/toolbar/settings.svg");
+    qproperty-icon: url("./Adrestia Cozy/Macchiato/toolbar/settings.svg");
 }
 
 QToolButton#actionEndorseMO {
-    qproperty-icon: url("./Adrestia Cozy Macchiato/toolbar/favorite.svg");
+    qproperty-icon: url("./Adrestia Cozy/Macchiato/toolbar/favorite.svg");
 }
 
 QToolButton#actionNotifications {
-    qproperty-icon: url("./Adrestia Cozy Macchiato/toolbar/notifications.svg");
+    qproperty-icon: url("./Adrestia Cozy/Macchiato/toolbar/notifications.svg");
 }
 
 QToolButton#actionUpdate {
-    qproperty-icon: url("./Adrestia Cozy Macchiato/toolbar/update.svg");
+    qproperty-icon: url("./Adrestia Cozy/Macchiato/toolbar/update.svg");
 }
 
 QToolButton#actionHelp {
-    qproperty-icon: url("./Adrestia Cozy Macchiato/toolbar/help.svg");
+    qproperty-icon: url("./Adrestia Cozy/Macchiato/toolbar/help.svg");
 }
 
 QToolButton#actionExit {
-    qproperty-icon: url("./Adrestia Cozy Macchiato/toolbar/exit.svg");
+    qproperty-icon: url("./Adrestia Cozy/Macchiato/toolbar/exit.svg");
 }
 
 QPushButton#listOptionsBtn {
-    qproperty-icon: url("./Adrestia Cozy Macchiato/toolbar/settings.svg");
+    qproperty-icon: url("./Adrestia Cozy/Macchiato/toolbar/settings.svg");
 }
 
 QPushButton#openFolderMenu {
-    qproperty-icon: url("./Adrestia Cozy Macchiato/toolbar/folder.svg");
+    qproperty-icon: url("./Adrestia Cozy/Macchiato/toolbar/folder.svg");
 }
 
 QPushButton#restoreModsButton,
 QPushButton#restoreButton {
-    qproperty-icon: url("./Adrestia Cozy Macchiato/toolbar/restore.svg");
+    qproperty-icon: url("./Adrestia Cozy/Macchiato/toolbar/restore.svg");
 }
 
 QPushButton#saveModsButton,
 QPushButton#saveButton {
-    qproperty-icon: url("./Adrestia Cozy Macchiato/toolbar/backup.svg");
+    qproperty-icon: url("./Adrestia Cozy/Macchiato/toolbar/backup.svg");
 }
 
 QPushButton#clearFiltersButton {
-    qproperty-icon: url("./Adrestia Cozy Macchiato/toolbar/clear.svg");
+    qproperty-icon: url("./Adrestia Cozy/Macchiato/toolbar/clear.svg");
 }
 
 QPushButton#startButton {
-    qproperty-icon: url("./Adrestia Cozy Macchiato/toolbar/run.svg");
+    qproperty-icon: url("./Adrestia Cozy/Macchiato/toolbar/run.svg");
 }
 
 QPushButton#linkButton {
-    qproperty-icon: url("./Adrestia Cozy Macchiato/toolbar/link.svg");
+    qproperty-icon: url("./Adrestia Cozy/Macchiato/toolbar/link.svg");
 }
 
 QPushButton#sortButton {
-    qproperty-icon: url("./Adrestia Cozy Macchiato/toolbar/sort.svg");
+    qproperty-icon: url("./Adrestia Cozy/Macchiato/toolbar/sort.svg");
 }
 
 QPushButton#dataTabRefresh,
 QPushButton#btnRefreshDownloads {
-    qproperty-icon: url("./Adrestia Cozy Macchiato/toolbar/refresh.svg");
+    qproperty-icon: url("./Adrestia Cozy/Macchiato/toolbar/refresh.svg");
 }
 
 QPushButton#btnQueryDownloadsInfo {
-    qproperty-icon: url("./Adrestia Cozy Macchiato/toolbar/search.svg");
+    qproperty-icon: url("./Adrestia Cozy/Macchiato/toolbar/search.svg");
 }
 
 QPushButton#startButton {
@@ -591,7 +591,7 @@ QTableView::indicator:checked,
 QGroupBox::indicator:checked {
     background-color: #b7bdf8;
     border-color: #b7bdf8;
-    image: url("./Adrestia Cozy Macchiato/icons/check.svg");
+    image: url("./Adrestia Cozy/Macchiato/icons/check.svg");
 }
 
 QCheckBox::indicator:indeterminate,
@@ -600,7 +600,7 @@ QListView::indicator:indeterminate,
 QTableView::indicator:indeterminate {
     background-color: #8aadf4;
     border-color: #8aadf4;
-    image: url("./Adrestia Cozy Macchiato/icons/indeterminate.svg");
+    image: url("./Adrestia Cozy/Macchiato/icons/indeterminate.svg");
 }
 
 QCheckBox::indicator:disabled,
@@ -628,7 +628,7 @@ QRadioButton::indicator:hover {
 QRadioButton::indicator:checked {
     background-color: #b7bdf8;
     border-color: #b7bdf8;
-    image: url("./Adrestia Cozy Macchiato/icons/radio-dot.svg");
+    image: url("./Adrestia Cozy/Macchiato/icons/radio-dot.svg");
 }
 
 QRadioButton::indicator:disabled {
@@ -678,7 +678,7 @@ QTabBar::tab:disabled {
 }
 
 QTabBar::close-button {
-    image: url("./Adrestia Cozy Macchiato/icons/close.svg");
+    image: url("./Adrestia Cozy/Macchiato/icons/close.svg");
     subcontrol-position: right;
 }
 
@@ -737,7 +737,7 @@ QMenu::icon {
 }
 
 QMenu::right-arrow {
-    image: url("./Adrestia Cozy Macchiato/icons/right.svg");
+    image: url("./Adrestia Cozy/Macchiato/icons/right.svg");
     width: 10px;
     height: 10px;
     padding-right: 7px;

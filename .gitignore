@@ -2,3 +2,4 @@ dist/
 release-dist/
 __pycache__/
 *.py[cod]
+/screenshot-tests/

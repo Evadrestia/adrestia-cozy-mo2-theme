@@ -1,0 +1,981 @@
+/* mo2-base-style: Fusion */
+/*
+ * Adrestia Cozy Frappé 1.1.0
+ * A Mod Organizer 2 theme with a Catppuccin Frappé color scheme.
+ * Target: MO2 2.5.3 beta 12 / Qt 6 / Fusion.
+ *
+ * Catppuccin Frappé palette:
+ * https://catppuccin.com/licensing/
+ * crust #232634 | mantle #292c3c | base #303446
+ * surface0 #414559 | surface1 #51576d | surface2 #626880
+ * overlay0 #737994 | overlay1 #838ba7 | overlay2 #949cbb
+ * subtext0 #a5adce | subtext1 #b5bfe2 | text #c6d0f5
+ * lavender #babbf1 | blue #8caaee | mauve #ca9ee6
+ * red #e78284 | peach #ef9f76 | yellow #e5c890 | green #a6d189
+ */
+
+/* ---------- Foundation ---------- */
+
+QWidget {
+  color: #c6d0f5;
+  selection-color: #c6d0f5;
+  selection-background-color: #51576d;
+}
+
+QApplication,
+QMainWindow,
+QDialog,
+QFileDialog,
+QMessageBox {
+  background-color: #292c3c;
+  color: #c6d0f5;
+}
+
+QStackedWidget,
+QFrame,
+QScrollArea,
+QWidget#centralWidget,
+QWidget#dockWidgetContents {
+  background-color: transparent;
+}
+
+QFrame[autoFillBackground="true"] {
+    background-color: #292c3c;
+    border: 1px solid #51576d;
+    border-radius: 6px;
+}
+
+QFrame[autoFillBackground="true"] QLabel {
+    background-color: transparent;
+}
+
+QWidget:disabled {
+    color: #737994;
+}
+
+QLabel {
+    background-color: transparent;
+}
+
+LinkLabel {
+    qproperty-linkColor: #8caaee;
+}
+
+QLabel[openExternalLinks="true"],
+QTextBrowser {
+    color: #8caaee;
+}
+
+/* ---------- Item views and mod-list readability ---------- */
+
+QAbstractItemView,
+QTreeView,
+QTreeWidget,
+QListView,
+QListWidget,
+QTableView,
+QTableWidget,
+CategoriesTable,
+DownloadListView {
+    background-color: #303446;
+    alternate-background-color: #35394b;
+    color: #c6d0f5;
+    border: 1px solid #414559;
+    border-radius: 4px;
+    outline: 0;
+    selection-background-color: #51576d;
+    selection-color: #c6d0f5;
+    show-decoration-selected: 1;
+}
+
+QAbstractItemView::item {
+    min-height: 24px;
+    padding: 2px 4px;
+}
+
+QAbstractItemView::item:hover {
+    background-color: rgba(186, 187, 241, 26);
+    color: #c6d0f5;
+}
+
+QAbstractItemView::item:selected,
+QTreeView::branch:selected:active {
+    background-color: #51576d;
+    color: #c6d0f5;
+}
+
+QAbstractItemView::item:selected:!active {
+    background-color: #4a4e63;
+}
+
+QAbstractItemView[filtered="true"] {
+    border: 1px solid #ef9f76;
+}
+
+QTreeView::branch:has-siblings:adjoins-item,
+QTreeView::branch:has-siblings:!adjoins-item,
+QTreeView::branch:!has-children:!has-siblings:adjoins-item {
+    border-image: none;
+}
+
+QTreeView::branch:closed:has-children,
+QTreeView::branch:has-children:!has-siblings:closed {
+    image: url("./Adrestia Cozy/Frappe/icons/right.svg");
+}
+
+QTreeView::branch:open:has-children,
+QTreeView::branch:has-children:!has-siblings:open {
+    image: url("./Adrestia Cozy/Frappe/icons/down.svg");
+}
+
+/* ---------- Headers ---------- */
+
+QHeaderView {
+    background-color: #292c3c;
+    border: 0;
+}
+
+QHeaderView::section {
+    min-height: 26px;
+    background-color: #292c3c;
+    color: #b5bfe2;
+    padding: 2px 7px;
+    border: 0;
+    border-right: 1px solid #414559;
+    border-bottom: 1px solid #414559;
+}
+
+QHeaderView::section:hover {
+    background-color: #414559;
+    color: #c6d0f5;
+}
+
+QHeaderView::down-arrow {
+    image: url("./Adrestia Cozy/Frappe/icons/down.svg");
+    width: 10px;
+    height: 10px;
+    subcontrol-position: center right;
+    padding-right: 5px;
+}
+
+QHeaderView::up-arrow {
+    image: url("./Adrestia Cozy/Frappe/icons/up.svg");
+    width: 10px;
+    height: 10px;
+    subcontrol-position: center right;
+    padding-right: 5px;
+}
+
+QTableCornerButton::section {
+    background-color: #292c3c;
+    border: 0;
+    border-right: 1px solid #414559;
+    border-bottom: 1px solid #414559;
+}
+
+/* ---------- Text fields, combo boxes and spin boxes ---------- */
+
+QLineEdit,
+QTextEdit,
+QPlainTextEdit,
+QTextBrowser,
+QAbstractSpinBox,
+QComboBox,
+ModIDLineEdit,
+TextEditor,
+HTMLEditor {
+    min-height: 24px;
+    background-color: #303446;
+    color: #c6d0f5;
+    border: 1px solid #51576d;
+    border-radius: 4px;
+    padding: 3px 7px;
+    selection-background-color: #51576d;
+    selection-color: #c6d0f5;
+}
+
+QLineEdit:hover,
+QTextEdit:hover,
+QPlainTextEdit:hover,
+QAbstractSpinBox:hover,
+QComboBox:hover {
+    border-color: #737994;
+}
+
+QLineEdit:focus,
+QTextEdit:focus,
+QPlainTextEdit:focus,
+QAbstractSpinBox:focus,
+QComboBox:focus {
+    border-color: #babbf1;
+}
+
+QLineEdit:read-only,
+QTextEdit:read-only,
+QPlainTextEdit:read-only,
+QAbstractSpinBox:read-only {
+    background-color: #292c3c;
+    color: #a5adce;
+    border-color: #414559;
+}
+
+QLineEdit:disabled,
+QTextEdit:disabled,
+QPlainTextEdit:disabled,
+QAbstractSpinBox:disabled,
+QComboBox:disabled {
+    background-color: #292c3c;
+    color: #737994;
+    border-color: #414559;
+}
+
+QLineEdit[valid-filter="false"] {
+    background-color: #563643;
+    border-color: #e78284;
+}
+
+TextEditor {
+    qproperty-backgroundColor: #303446;
+    qproperty-textColor: #c6d0f5;
+    qproperty-highlightBackgroundColor: #414559;
+    background-color: #303446;
+    color: #c6d0f5;
+}
+
+TextEditor QWidget#qt_scrollarea_viewport {
+    background-color: #303446;
+}
+
+TextEditorLineNumbers {
+    qproperty-backgroundColor: #292c3c;
+    qproperty-textColor: #737994;
+    background-color: #292c3c;
+    color: #737994;
+    border: 0;
+}
+
+QWidget#imagesThumbnails {
+    background-color: #303446;
+    color: #c6d0f5;
+    border: 0;
+}
+
+FomodInstallerWindow QScrollArea,
+FomodInstallerWindow QScrollArea > QWidget > QWidget {
+    background-color: #303446;
+    color: #c6d0f5;
+}
+
+QComboBox {
+    padding-right: 26px;
+}
+
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 24px;
+    border: 0;
+    border-left: 1px solid #414559;
+}
+
+QComboBox::down-arrow {
+    image: url("./Adrestia Cozy/Frappe/icons/down.svg");
+    width: 10px;
+    height: 10px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #303446;
+    alternate-background-color: #35394b;
+    border: 1px solid #51576d;
+    border-radius: 4px;
+    padding: 3px;
+    selection-background-color: #51576d;
+    selection-color: #c6d0f5;
+}
+
+QAbstractSpinBox {
+    padding-right: 26px;
+}
+
+QAbstractSpinBox::up-button,
+QAbstractSpinBox::down-button {
+    subcontrol-origin: border;
+    width: 22px;
+    background-color: #414559;
+    border: 0;
+    border-left: 1px solid #51576d;
+}
+
+QAbstractSpinBox::up-button:hover,
+QAbstractSpinBox::down-button:hover {
+    background-color: #51576d;
+}
+
+QAbstractSpinBox::up-arrow {
+    image: url("./Adrestia Cozy/Frappe/icons/up.svg");
+    width: 9px;
+    height: 9px;
+}
+
+QAbstractSpinBox::down-arrow {
+    image: url("./Adrestia Cozy/Frappe/icons/down.svg");
+    width: 9px;
+    height: 9px;
+}
+
+/* ---------- Buttons ---------- */
+
+QPushButton,
+QCommandLinkButton {
+    min-height: 26px;
+    background-color: #414559;
+    color: #c6d0f5;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    padding: 4px 12px;
+    outline: 0;
+}
+
+QPushButton:hover,
+QCommandLinkButton:hover {
+    background-color: #51576d;
+    border-color: #626880;
+}
+
+QPushButton:pressed,
+QCommandLinkButton:pressed,
+QPushButton:open {
+    background-color: #626880;
+    border-color: #838ba7;
+}
+
+QPushButton:focus,
+QCommandLinkButton:focus {
+    border-color: #babbf1;
+}
+
+QPushButton:default {
+    background-color: #596180;
+    border-color: #babbf1;
+}
+
+QPushButton:disabled,
+QCommandLinkButton:disabled {
+    background-color: #35394b;
+    color: #737994;
+    border-color: transparent;
+}
+
+QPushButton::menu-indicator,
+QToolButton::menu-indicator {
+    image: url("./Adrestia Cozy/Frappe/icons/down.svg");
+    width: 9px;
+    height: 9px;
+    subcontrol-origin: padding;
+    subcontrol-position: center right;
+    right: 5px;
+}
+
+QToolButton {
+    min-width: 26px;
+    min-height: 26px;
+    background-color: transparent;
+    color: #c6d0f5;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    padding: 4px;
+    margin: 1px;
+}
+
+QToolButton:hover {
+    background-color: #414559;
+    border-color: #51576d;
+}
+
+QToolButton:pressed,
+QToolButton:checked,
+QToolButton:open {
+    background-color: #51576d;
+    border-color: #737994;
+}
+
+QToolButton:disabled {
+    color: #737994;
+    background-color: transparent;
+}
+
+/* ---------- MO2 action icons ---------- */
+/*
+ * MO2 deliberately resolves qproperty-icon on temporary QToolButtons whose
+ * object names match the QActions, then propagates the result to toolbars and
+ * menus. Unknown and plugin-provided actions keep their original icons.
+ */
+
+QToolButton#actionChange_Game {
+    qproperty-icon: url("./Adrestia Cozy/Frappe/toolbar/instances.svg");
+}
+
+QToolButton#actionInstallMod {
+    qproperty-icon: url("./Adrestia Cozy/Frappe/toolbar/install.svg");
+}
+
+QToolButton#actionNexus,
+QToolButton#actionModPage {
+    qproperty-icon: url("./Adrestia Cozy/Frappe/toolbar/web.svg");
+}
+
+QToolButton#actionAdd_Profile {
+    qproperty-icon: url("./Adrestia Cozy/Frappe/toolbar/profiles.svg");
+}
+
+QToolButton#action_Refresh {
+    qproperty-icon: url("./Adrestia Cozy/Frappe/toolbar/refresh.svg");
+}
+
+QToolButton#actionModify_Executables {
+    qproperty-icon: url("./Adrestia Cozy/Frappe/toolbar/executables.svg");
+}
+
+QToolButton#actionTool {
+    qproperty-icon: url("./Adrestia Cozy/Frappe/toolbar/plugins.svg");
+}
+
+QToolButton#actionSettings {
+    qproperty-icon: url("./Adrestia Cozy/Frappe/toolbar/settings.svg");
+}
+
+QToolButton#actionEndorseMO {
+    qproperty-icon: url("./Adrestia Cozy/Frappe/toolbar/favorite.svg");
+}
+
+QToolButton#actionNotifications {
+    qproperty-icon: url("./Adrestia Cozy/Frappe/toolbar/notifications.svg");
+}
+
+QToolButton#actionUpdate {
+    qproperty-icon: url("./Adrestia Cozy/Frappe/toolbar/update.svg");
+}
+
+QToolButton#actionHelp {
+    qproperty-icon: url("./Adrestia Cozy/Frappe/toolbar/help.svg");
+}
+
+QToolButton#actionExit {
+    qproperty-icon: url("./Adrestia Cozy/Frappe/toolbar/exit.svg");
+}
+
+QPushButton#listOptionsBtn {
+    qproperty-icon: url("./Adrestia Cozy/Frappe/toolbar/settings.svg");
+}
+
+QPushButton#openFolderMenu {
+    qproperty-icon: url("./Adrestia Cozy/Frappe/toolbar/folder.svg");
+}
+
+QPushButton#restoreModsButton,
+QPushButton#restoreButton {
+    qproperty-icon: url("./Adrestia Cozy/Frappe/toolbar/restore.svg");
+}
+
+QPushButton#saveModsButton,
+QPushButton#saveButton {
+    qproperty-icon: url("./Adrestia Cozy/Frappe/toolbar/backup.svg");
+}
+
+QPushButton#clearFiltersButton {
+    qproperty-icon: url("./Adrestia Cozy/Frappe/toolbar/clear.svg");
+}
+
+QPushButton#startButton {
+    qproperty-icon: url("./Adrestia Cozy/Frappe/toolbar/run.svg");
+}
+
+QPushButton#linkButton {
+    qproperty-icon: url("./Adrestia Cozy/Frappe/toolbar/link.svg");
+}
+
+QPushButton#sortButton {
+    qproperty-icon: url("./Adrestia Cozy/Frappe/toolbar/sort.svg");
+}
+
+QPushButton#dataTabRefresh,
+QPushButton#btnRefreshDownloads {
+    qproperty-icon: url("./Adrestia Cozy/Frappe/toolbar/refresh.svg");
+}
+
+QPushButton#btnQueryDownloadsInfo {
+    qproperty-icon: url("./Adrestia Cozy/Frappe/toolbar/search.svg");
+}
+
+QPushButton#startButton {
+    min-height: 30px;
+    background-color: #babbf1;
+    color: #232634;
+    border: 1px solid #babbf1;
+    border-radius: 6px;
+    padding: 5px 18px;
+    font-weight: 600;
+}
+
+QPushButton#startButton:hover {
+    background-color: #ca9ee6;
+    border-color: #ca9ee6;
+    color: #232634;
+}
+
+QPushButton#startButton:pressed {
+    background-color: #8caaee;
+    border-color: #8caaee;
+    color: #232634;
+}
+
+QPushButton#startButton:disabled {
+    background-color: #51576d;
+    border-color: #51576d;
+    color: #838ba7;
+}
+
+QPushButton#linkButton {
+    background-color: #35394b;
+}
+
+QPushButton#linkButton:hover {
+    background-color: #414559;
+}
+
+QPushButton#displayCategoriesBtn {
+    min-width: 18px;
+    padding-left: 6px;
+    padding-right: 6px;
+}
+
+/* ---------- Check boxes and radio buttons ---------- */
+
+QCheckBox,
+QRadioButton,
+QGroupBox {
+    background-color: transparent;
+}
+
+QCheckBox,
+QRadioButton {
+    spacing: 7px;
+}
+
+QCheckBox::indicator,
+QTreeView::indicator,
+QListView::indicator,
+QTableView::indicator,
+QGroupBox::indicator {
+    width: 15px;
+    height: 15px;
+    background-color: #303446;
+    border: 1px solid #737994;
+    border-radius: 4px;
+}
+
+QCheckBox::indicator:hover,
+QTreeView::indicator:hover,
+QListView::indicator:hover,
+QTableView::indicator:hover,
+QGroupBox::indicator:hover {
+    border-color: #babbf1;
+    background-color: #414559;
+}
+
+QCheckBox::indicator:checked,
+QTreeView::indicator:checked,
+QListView::indicator:checked,
+QTableView::indicator:checked,
+QGroupBox::indicator:checked {
+    background-color: #babbf1;
+    border-color: #babbf1;
+    image: url("./Adrestia Cozy/Frappe/icons/check.svg");
+}
+
+QCheckBox::indicator:indeterminate,
+QTreeView::indicator:indeterminate,
+QListView::indicator:indeterminate,
+QTableView::indicator:indeterminate {
+    background-color: #8caaee;
+    border-color: #8caaee;
+    image: url("./Adrestia Cozy/Frappe/icons/indeterminate.svg");
+}
+
+QCheckBox::indicator:disabled,
+QTreeView::indicator:disabled,
+QListView::indicator:disabled,
+QTableView::indicator:disabled,
+QGroupBox::indicator:disabled {
+    background-color: #35394b;
+    border-color: #51576d;
+}
+
+QRadioButton::indicator {
+    width: 15px;
+    height: 15px;
+    background-color: #303446;
+    border: 1px solid #737994;
+    border-radius: 8px;
+}
+
+QRadioButton::indicator:hover {
+    border-color: #babbf1;
+    background-color: #414559;
+}
+
+QRadioButton::indicator:checked {
+    background-color: #babbf1;
+    border-color: #babbf1;
+    image: url("./Adrestia Cozy/Frappe/icons/radio-dot.svg");
+}
+
+QRadioButton::indicator:disabled {
+    background-color: #35394b;
+    border-color: #51576d;
+}
+
+/* ---------- Tabs ---------- */
+
+QTabWidget::pane {
+    background-color: transparent;
+    border: 0;
+    border-top: 1px solid #414559;
+    top: -1px;
+}
+
+QTabBar {
+    background-color: transparent;
+}
+
+QTabBar::tab {
+    min-height: 26px;
+    background-color: transparent;
+    color: #a5adce;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 5px 12px;
+    margin-right: 2px;
+}
+
+QTabBar::tab:hover:!selected {
+    background-color: #35394b;
+    color: #c6d0f5;
+    border-bottom-color: #737994;
+}
+
+QTabBar::tab:selected {
+    background-color: #35394b;
+    color: #c6d0f5;
+    border-bottom-color: #babbf1;
+}
+
+QTabBar::tab:disabled {
+    background-color: transparent;
+    color: #626880;
+    border-bottom-color: transparent;
+}
+
+QTabBar::close-button {
+    image: url("./Adrestia Cozy/Frappe/icons/close.svg");
+    subcontrol-position: right;
+}
+
+/* ---------- Menus ---------- */
+
+QMenuBar {
+    min-height: 26px;
+    background-color: #232634;
+    color: #b5bfe2;
+    border: 0;
+    border-bottom: 1px solid #414559;
+}
+
+QMenuBar::item {
+    background-color: transparent;
+    padding: 5px 10px;
+}
+
+QMenuBar::item:selected,
+QMenuBar::item:pressed {
+    background-color: #414559;
+    color: #c6d0f5;
+}
+
+QMenu {
+    background-color: #303446;
+    color: #c6d0f5;
+    border: 1px solid #51576d;
+    border-radius: 5px;
+    padding: 4px;
+}
+
+QMenu::item {
+    min-height: 22px;
+    padding: 4px 28px 4px 24px;
+    border-radius: 3px;
+}
+
+QMenu::item:selected {
+    background-color: #51576d;
+    color: #c6d0f5;
+}
+
+QMenu::item:disabled {
+    color: #737994;
+}
+
+QMenu::separator {
+    height: 1px;
+    background-color: #51576d;
+    margin: 4px 8px;
+}
+
+QMenu::icon {
+    padding-left: 5px;
+}
+
+QMenu::right-arrow {
+    image: url("./Adrestia Cozy/Frappe/icons/right.svg");
+    width: 10px;
+    height: 10px;
+    padding-right: 7px;
+}
+
+/* ---------- Toolbars, docks and status ---------- */
+
+QToolBar {
+    background-color: #292c3c;
+    border: 0;
+    border-bottom: 1px solid #414559;
+    spacing: 2px;
+    padding: 3px;
+}
+
+QToolBar::handle,
+QToolBar::separator {
+    background-color: #51576d;
+    width: 1px;
+    height: 1px;
+    margin: 5px 4px;
+}
+
+QDockWidget {
+    color: #c6d0f5;
+    border: 1px solid #414559;
+}
+
+QDockWidget::title {
+    background-color: #292c3c;
+    color: #b5bfe2;
+    padding: 6px;
+    border-bottom: 1px solid #414559;
+    text-align: left;
+}
+
+QStatusBar,
+StatusBar {
+    background-color: #232634;
+    color: #a5adce;
+    border-top: 1px solid #414559;
+}
+
+QStatusBar::item {
+    border: 0;
+}
+
+/* ---------- Group boxes and separators ---------- */
+
+QGroupBox {
+    border: 1px solid #414559;
+    border-radius: 5px;
+    margin-top: 10px;
+    padding-top: 8px;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    color: #b5bfe2;
+    background-color: #292c3c;
+    padding: 0 6px;
+    left: 8px;
+}
+
+QFrame[frameShape="4"],
+QFrame[frameShape="5"] {
+    color: #414559;
+}
+
+QSplitter::handle {
+    background-color: transparent;
+}
+
+QSplitter::handle:hover {
+    background-color: #51576d;
+}
+
+QSplitter::handle:horizontal {
+    width: 5px;
+}
+
+QSplitter::handle:vertical {
+    height: 5px;
+}
+
+/* ---------- Scroll bars ---------- */
+
+QScrollBar:vertical {
+    width: 10px;
+    background-color: transparent;
+    margin: 0;
+}
+
+QScrollBar:horizontal {
+    height: 10px;
+    background-color: transparent;
+    margin: 0;
+}
+
+QScrollBar::handle {
+    background-color: #626880;
+    border: 0;
+    border-radius: 5px;
+    margin: 1px;
+}
+
+QScrollBar::handle:hover {
+    background-color: #838ba7;
+}
+
+QScrollBar::handle:pressed {
+    background-color: #babbf1;
+}
+
+QScrollBar::handle:vertical {
+    min-height: 28px;
+}
+
+QScrollBar::handle:horizontal {
+    min-width: 28px;
+}
+
+QScrollBar::add-page,
+QScrollBar::sub-page {
+    background-color: transparent;
+}
+
+QScrollBar::add-line,
+QScrollBar::sub-line {
+    width: 0;
+    height: 0;
+    background-color: transparent;
+    border: 0;
+}
+
+/* ---------- Progress, sliders and size grips ---------- */
+
+QProgressBar {
+    min-height: 16px;
+    background-color: #35394b;
+    color: #c6d0f5;
+    border: 1px solid #51576d;
+    border-radius: 5px;
+    text-align: center;
+}
+
+QProgressBar::chunk {
+    background-color: #8caaee;
+    border-radius: 4px;
+}
+
+QSlider::groove:horizontal {
+    height: 4px;
+    background-color: #51576d;
+    border-radius: 2px;
+}
+
+QSlider::groove:vertical {
+    width: 4px;
+    background-color: #51576d;
+    border-radius: 2px;
+}
+
+QSlider::handle:horizontal {
+    width: 14px;
+    margin: -5px 0;
+    background-color: #babbf1;
+    border: 1px solid #babbf1;
+    border-radius: 7px;
+}
+
+QSlider::handle:vertical {
+    height: 14px;
+    margin: 0 -5px;
+    background-color: #babbf1;
+    border: 1px solid #babbf1;
+    border-radius: 7px;
+}
+
+QSlider::handle:hover {
+    background-color: #ca9ee6;
+    border-color: #ca9ee6;
+}
+
+QSizeGrip {
+    background-color: transparent;
+}
+
+/* ---------- Tooltips and MO2-specific widgets ---------- */
+
+QToolTip,
+QTipLabel {
+    background-color: #414559;
+    color: #c6d0f5;
+    border: 1px solid #737994;
+    border-radius: 4px;
+    padding: 5px 7px;
+}
+
+SaveGameInfoWidget {
+    background-color: #35394b;
+    border: 1px solid #414559;
+    border-radius: 5px;
+}
+
+DownloadListView QLabel#installLabel {
+    color: #c6d0f5;
+    background-color: transparent;
+}
+
+DownloadListView[downloadView="standard"]::item {
+    padding: 12px 8px;
+}
+
+DownloadListView[downloadView="compact"]::item {
+    padding: 4px 6px;
+}
+
+QLineEdit#notes,
+QLineEdit#comments,
+HTMLEditor#notes {
+    background-color: #35394b;
+}
+
+QFrame#startGroup {
+    background-color: #292c3c;
+    border: 0;
+}
+
+QListWidget#executablesListBox {
+    margin-right: 6px;
+}
+
+LCDNumber,
+QLCDNumber {
+    color: #babbf1;
+    background-color: #292c3c;
+    border: 1px solid #414559;
+    border-radius: 4px;
+}

@@ -23,163 +23,103 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Read and validate version
-        id: version
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          tag="${GITHUB_REF_NAME}"
-          version="${tag#v}"
-
-          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "Tag must use the vMAJOR.MINOR.PATCH format." >&2
-            exit 1
-          fi
-
-          if ! grep -Fq "Adrestia Cozy Macchiato ${version}" "src/Adrestia Cozy Macchiato.qss"; then
-            echo "The tag version does not match the QSS header." >&2
-            exit 1
-          fi
-
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-
-      - name: Validate theme assets
+      - name: Validate files and build release archives
+        id: build
         shell: python
-        run: |
-          import pathlib
-          import re
-          import sys
-
-          root = pathlib.Path("src")
-          qss = root / "Adrestia Cozy Macchiato.qss"
-          asset_dir = root / "Adrestia Cozy Macchiato"
-
-          required = [
-              qss,
-              asset_dir / "icons",
-              asset_dir / "toolbar",
-              asset_dir / "toolbar" / "LICENSE-TABLER.txt",
-              pathlib.Path("CHANGELOG.md"),
-              pathlib.Path("LICENSE"),
-              pathlib.Path("README.md"),
-          ]
-
-          missing_required = [str(path) for path in required if not path.exists()]
-          if missing_required:
-              print("Missing required files:", file=sys.stderr)
-              for path in missing_required:
-                  print(f"- {path}", file=sys.stderr)
-              raise SystemExit(1)
-
-          content = qss.read_text(encoding="utf-8")
-          references = sorted(set(re.findall(r'url\(["\']?([^\)"\']+)', content)))
-          missing_assets = []
-
-          for reference in references:
-              relative = reference.removeprefix("./")
-              if not (root / relative).is_file():
-                  missing_assets.append(reference)
-
-          if missing_assets:
-              print("Missing QSS assets:", file=sys.stderr)
-              for reference in missing_assets:
-                  print(f"- {reference}", file=sys.stderr)
-              raise SystemExit(1)
-
-          print(f"Validated {len(references)} unique QSS asset references.")
-
-      - name: Prepare release notes
-        shell: python
-        env:
-          VERSION: ${{ steps.version.outputs.version }}
-          TAG: ${{ github.ref_name }}
-          REPOSITORY: ${{ github.repository }}
-          SERVER_URL: ${{ github.server_url }}
         run: |
           import os
-          import pathlib
           import re
-          import subprocess
-          import sys
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZIP_DEFLATED, ZipFile
 
-          version = os.environ["VERSION"]
-          tag = os.environ["TAG"]
-          repository_url = f'{os.environ["SERVER_URL"]}/{os.environ["REPOSITORY"]}'
+          tag = os.environ["GITHUB_REF_NAME"]
+          match = re.fullmatch(r"v(\d+\.\d+\.\d+)", tag)
+          if match is None:
+              raise SystemExit("Tag must use the vMAJOR.MINOR.PATCH format.")
+          version = match[1]
 
-          changelog = pathlib.Path("CHANGELOG.md").read_text(encoding="utf-8")
+          src = Path("src")
+          theme_assets = src / "Adrestia Cozy"
+          assets = sorted(path for path in theme_assets.rglob("*") if path.is_file())
+          asset_names = {path.relative_to(src).as_posix() for path in assets}
+          tabler_license = "Adrestia Cozy/Shared/tabler/LICENSE-TABLER.txt"
+          if tabler_license not in asset_names:
+              raise SystemExit(f"Missing theme asset: {tabler_license}")
+
+          stylesheets = []
+          for name, folder in {"Frappé": "Frappe", "Macchiato": "Macchiato", "Mocha": "Moccha"}.items():
+              qss = src / f"Adrestia Cozy {name}.qss"
+              content = qss.read_text(encoding="utf-8")
+              header = f" * Adrestia Cozy {name} {version}"
+              if header not in content.splitlines():
+                  raise SystemExit(f"The tag version does not match the header in {qss}.")
+
+              references = set(re.findall(r'''url\(\s*["']?([^"')]+)["']?\s*\)''', content))
+              if not references:
+                  raise SystemExit(f"No asset references in {qss}.")
+              for reference in sorted(references):
+                  path = PurePosixPath(reference.strip()).as_posix()
+                  if path not in asset_names or not path.startswith((f"Adrestia Cozy/{folder}/", "Adrestia Cozy/Shared/")):
+                      raise SystemExit(f"Invalid or missing asset in {qss}: {reference}")
+              stylesheets.append(qss)
+              print(f"Validated {len(references)} unique asset references in {qss.name}.")
+
+          separator_root = src / "Separators"
+          separators = sorted(path for path in separator_root.glob("*_separator") if path.is_dir())
+          if not separators:
+              raise SystemExit("No Skyrim separator directories found.")
+          for separator in separators:
+              if not (separator / "meta.ini").is_file():
+                  raise SystemExit(f"Missing meta.ini in {separator}.")
+
           section = re.search(
-              rf"^##\s+\[?{re.escape(version)}\]?\s*$\n(.*?)(?=^##\s+\[?\d+\.\d+\.\d+\]?\s*$|\Z)",
-              changelog,
-              flags=re.MULTILINE | re.DOTALL,
+              rf"^(## \[{re.escape(version)}\] - \d{{4}}-\d{{2}}-\d{{2}})\n(.*?)(?=^## |\Z)",
+              Path("CHANGELOG.md").read_text(encoding="utf-8"),
+              re.MULTILINE | re.DOTALL,
           )
+          if section is None or not section[2].strip():
+              raise SystemExit(f"Missing or empty dated changelog section for {version}.")
 
-          if section is None or not section.group(1).strip():
-              print(f"Missing or empty CHANGELOG.md section for {version}.", file=sys.stderr)
-              raise SystemExit(1)
-
-          tags = subprocess.check_output(
-              ["git", "tag", "--list", "v[0-9]*", "--sort=-version:refname"],
-              text=True,
-          ).splitlines()
-          previous_tag = next((candidate for candidate in tags if candidate != tag), None)
-
-          if previous_tag:
-              changes_url = f"{repository_url}/compare/{previous_tag}...{tag}"
-          else:
-              changes_url = f"{repository_url}/commits/{tag}"
-
-          tag_date = subprocess.check_output(
-              ["git", "for-each-ref", "--format=%(taggerdate:short)", f"refs/tags/{tag}"],
-              text=True,
-          ).strip()
-          if not tag_date:
-              tag_date = subprocess.check_output(
-                  ["git", "show", "-s", "--format=%cs", tag],
-                  text=True,
-              ).strip()
-
-          output = pathlib.Path("dist/release-notes.md")
-          output.parent.mkdir(parents=True, exist_ok=True)
-          output.write_text(
-              f"## [{version}]({changes_url}) ({tag_date})\n\n{section.group(1).strip()}\n",
-              encoding="utf-8",
+          installation = re.search(
+              r"^## Installation\n(.*?)(?=^## |\Z)",
+              Path("README.md").read_text(encoding="utf-8"),
+              re.MULTILINE | re.DOTALL,
           )
+          if installation is None or not installation[1].strip():
+              raise SystemExit("Missing or empty Installation section in README.md.")
 
-          print(output.read_text(encoding="utf-8"))
+          dist = Path("dist")
+          dist.mkdir(exist_ok=True)
+          (dist / "release-notes.md").write_text(f"{section[1]}\n\n{section[2].strip()}\n", encoding="utf-8")
 
-      - name: Build installable archive
-        shell: bash
-        env:
-          VERSION: ${{ steps.version.outputs.version }}
-        run: |
-          set -euo pipefail
+          with ZipFile(dist / f"Adrestia-Cozy-{version}.zip", "w", ZIP_DEFLATED) as archive:
+              for path in stylesheets + assets:
+                  archive.write(path, path.relative_to(src).as_posix())
+              archive.write("LICENSE", "LICENSE.txt")
+              archive.writestr("README.md", f"# Adrestia Cozy installation\n\n{installation[1].strip()}\n")
 
-          package_dir="dist/package"
-          archive="dist/Adrestia-Cozy-${VERSION}.zip"
+          with ZipFile(dist / f"Adrestia-Cozy-Skyrim-Separators-{version}.zip", "w", ZIP_DEFLATED) as archive:
+              for separator in separators:
+                  for path in sorted(separator.rglob("*")):
+                      if path.is_file():
+                          archive.write(path, path.relative_to(separator_root).as_posix())
+              archive.write("LICENSE", "LICENSE.txt")
 
-          mkdir -p "$package_dir"
-          cp -R src/. "$package_dir/"
-          cp LICENSE "$package_dir/Adrestia Cozy Macchiato/LICENSE.txt"
-          cp README.md "$package_dir/Adrestia Cozy Macchiato/README.md"
-
-          (
-            cd "$package_dir"
-            zip -9 -r "../$(basename "$archive")" .
-          )
-
-          test -s "$archive"
+          print(f"Built the themes ZIP and the Skyrim separators ZIP ({len(separators)} separators).")
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
+              print(f"version={version}", file=output)
 
       - name: Publish GitHub release
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ steps.version.outputs.version }}
+          VERSION: ${{ steps.build.outputs.version }}
         run: |
           set -euo pipefail
 
           gh release create "$GITHUB_REF_NAME" \
-            "dist/Adrestia-Cozy-${VERSION}.zip#Adrestia Cozy ${VERSION} - MO2 theme.zip" \
+            "dist/Adrestia-Cozy-${VERSION}.zip#Adrestia Cozy ${VERSION} - MO2 themes.zip" \
+            "dist/Adrestia-Cozy-Skyrim-Separators-${VERSION}.zip#Adrestia Cozy ${VERSION} - Skyrim separators.zip" \
             --verify-tag \
             --title "Adrestia Cozy ${VERSION}" \
             --notes-file "dist/release-notes.md"
